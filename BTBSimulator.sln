@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BTBSimulator", "BTBSimulator.csproj", "{ED16EAD9-7A4C-4882-86E7-C2FF61F01E5E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ED16EAD9-7A4C-4882-86E7-C2FF61F01E5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED16EAD9-7A4C-4882-86E7-C2FF61F01E5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED16EAD9-7A4C-4882-86E7-C2FF61F01E5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED16EAD9-7A4C-4882-86E7-C2FF61F01E5E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {07AD8B57-1B6F-4DCC-9E70-7A012826D99A}
+	EndGlobalSection
+EndGlobal
