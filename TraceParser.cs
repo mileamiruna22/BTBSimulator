@@ -8,64 +8,43 @@ using System.Threading.Tasks;
 
 namespace BTBSimulator
 {
-    public static class TraceParser
+    public class TraceParser
     {
-        public static List<TraceEntry> ParseFile(string filePath)
+        public List<TraceEntry> ParseFile(string filePath)
         {
-            var entries = new List<TraceEntry>();
+            var instructions = new List<TraceEntry>();
 
-            if (!File.Exists(filePath))
+            // Folosim 'using' pentru a ne asigura ca fisierul e inchis corect
+            using (StreamReader reader = new StreamReader(filePath))
             {
-                throw new FileNotFoundException("Fișierul trace nu a fost găsit!", filePath);
-            }
-
-            string[] lines = File.ReadAllLines(filePath);
-
-            foreach (string line in lines)
-            {
-                if (string.IsNullOrWhiteSpace(line))
+                string line;
+                while ((line = reader.ReadLine()) != null)
                 {
-                    continue;
-                }
+                    if (string.IsNullOrWhiteSpace(line))
+                        continue; // Ignora liniile goale
 
-                string[] parts = line.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    string[] parts = line.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
-                if (parts.Length < 3)
-                {
-                    continue;
-                }
+                    if (parts.Length < 3)
+                        continue; // Ignora liniile malformate
 
-                try
-                {
-                    char branchTypeChar = parts[0][0];
-                    BranchOutcome outcome;
-
-                    if (branchTypeChar == 'B')
+                    try
                     {
-                        outcome = BranchOutcome.Taken;
+                        string type = parts[0];
+                        // IMPORTANT: Adresele sunt in Hexazecimal!
+                        uint pc = Convert.ToUInt32(parts[1], 16);
+                        uint target = Convert.ToUInt32(parts[2], 16);
+
+                        instructions.Add(new TraceEntry(type, pc, target));
                     }
-                    else if (branchTypeChar == 'N')
+                    catch (Exception ex)
                     {
-                        outcome = BranchOutcome.NotTaken;
+                        // Trateaza eroarea de parsare, poate afiseaza un mesaj
+                        Console.WriteLine($"Eroare parsare linie: {line}. Eroare: {ex.Message}");
                     }
-                    else
-                    {
-                        continue;
-                    }
-
-                    ulong address = ulong.Parse(parts[1], NumberStyles.HexNumber);
-
-                    ulong targetAddress = ulong.Parse(parts[2], NumberStyles.HexNumber);
-
-                    entries.Add(new TraceEntry(address, targetAddress, outcome));
-                }
-                catch (System.Exception ex)
-                {
-                    throw new FormatException($"Eroare la parsarea liniei: '{line}'. Detalii: {ex.Message}");
                 }
             }
-
-            return entries;
+            return instructions;
         }
     }
 }
