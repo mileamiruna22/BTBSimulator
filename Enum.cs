@@ -6,14 +6,15 @@ using System.Threading.Tasks;
 
 namespace BTBSimulator
 {
-    public enum BranchOutcome
-    {
-        NotTaken = 0,
-        Taken = 1
-    }
     public enum ArchitectureType
     {
         DirectMapped,
         FullyAssociative
+    }
+
+    public enum AutomatonType
+    {
+        OneBit, // 1-bit (ABAB:2)
+        TwoBit  // 2-bit (BCBAADCD)
     }
 }

@@ -8,20 +8,27 @@ namespace BTBSimulator
 {
     public class TraceEntry
     {
-        // Adresa instrucțiunii de salt (AdrCrt)
-        public ulong Address { get; private set; }
+        public string Type { get; private set; } // BT, BS, NT, BR, MOV
+        public uint Pc { get; private set; }      // AdrCrt
+        public uint Target { get; private set; }  // AdrDest
 
-        public ulong TargetAddress { get; private set; }
-
-        // Rezultatul real al saltului (B sau N)
-        public BranchOutcome ActualOutcome { get; private set; }
-
-        // Constructor
-        public TraceEntry(ulong address, ulong targetAddress, BranchOutcome actualOutcome)
+        public TraceEntry(string type, uint pc, uint target)
         {
-            Address = address;
-            TargetAddress = targetAddress;
-            ActualOutcome = actualOutcome;
+            Type = type;
+            Pc = pc;
+            Target = target;
+        }
+
+        // Proprietate "calculata" care ne spune rezultatul real al saltului
+        // Conform doc: BT, BS, BR, MOV sunt "Taken" (1)
+        // NT este "Not Taken" (0)
+        public bool ActualOutcomeIsTaken
+        {
+            get
+            {
+                return Type == "BT" || Type == "BS" ||
+                       Type == "BR" || Type == "MOV";
+            }
         }
     }
 }
